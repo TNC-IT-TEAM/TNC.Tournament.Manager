@@ -1,0 +1,28 @@
+name: Feature request
+description: Describe an idea for a project or planned application feature.
+title: "[Feature request]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Alexander Fewtrell triages project issues. Issues and comments are public. Do not include personal information unless you intend it to be public; see [PRIVACY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/PRIVACY.md). A request is feedback, not a commitment to implement it. Do not include security vulnerability details here; see [SECURITY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/SECURITY.md) for the reporting route."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What problem or need would this idea address?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggested idea
+      description: Describe the change or capability you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Add any additional context that may help evaluate the idea.
+    validations:
+      required: false

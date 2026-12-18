@@ -15,3 +15,22 @@ The planned application will cover:
 
 The selected desktop approach is .NET MAUI Blazor Hybrid, with Windows as the
 primary target. iPad or Android tablet use is a possibility, not a requirement.
+
+## About this repository
+
+This repository is public so people can evaluate the project, understand the
+planned software, and follow its progress. It contains plans for an application;
+the product descriptions below are prospective, not documentation for an
+implemented product.
+
+Funding is not currently sought.
+
+## Policies and information
+
+- [Governance](GOVERNANCE.md)
+- [Contribution status](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)
+- [Interim privacy notice](PRIVACY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Project questions and support](SUPPORT.md)
+- [Citation information](CITATION.cff)

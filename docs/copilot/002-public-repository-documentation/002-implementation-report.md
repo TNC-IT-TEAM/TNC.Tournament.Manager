@@ -1,0 +1,34 @@
+# Implementation report: public issue-form privacy warning
+
+## Delivered outcome and progress
+
+- **Approved outcome:** The engineer deliberately invoked `/ukho-copilot-toolkit:rpir-remediate-review` with the attached Review report. I inspected the physical Review report 001 and verified it matches the attachment. Its direct lineage is reviewed implementation report 001, approved Plan v2, and Research brief 001 in this topic folder. The finding is classified as a supported original-criteria correction, not new scope.
+- **Actual files and behavior:** Updated `.github/ISSUE_TEMPLATE/project-questions.yml`, `documentation-correction.yml`, and `feature-request.yml`. Each form's introductory Markdown now warns that issues and comments are public, advises against including personal information unless intended to be public, and links to the existing `PRIVACY.md`. The security-report warning and route, issue categories, and all other inspected fields remain intact. No other source paths were changed.
+- **Remaining Plan work:** Work Item 1 and its Tasks/Steps are complete. No new Plan work remains. The lawful basis and retention questions remain intentionally unresolved as recorded in `PRIVACY.md`. Remote availability of the new `blob/HEAD/PRIVACY.md` target remains unverified until publication; no push is authorized. Independent Review is still required; no acceptance is claimed.
+- **Plan marker tracking:** On resumption, I reopened only Work Item 1, Tasks 1.3 and 1.4, and Steps 1.3.3, 1.4.1 and 1.4.2 because the Review finding invalidated the issue-form and validation outcomes. After correction and verification, Step 1.3.3 and Task 1.3 were checked; after fresh validation, Steps 1.4.1–1.4.2, Task 1.4 and Work Item 1 were checked. Each marker-only save was read back; unaffected markers were preserved.
+- **Corrections:** The Review found the public-exposure warning only in the privacy notice, not at issue submission. The Implementation Worker inserted the warning into the three existing introductory Markdown values. I compared the actual pre-edit views with the final readbacks; each file retains its former content with only the requested warning added. Independent manual validation confirmed placement before form fields and preservation of the security route.
+- **Architectural choice coverage and ADR evidence:** This remains a documentation-only correction, with no application architecture or technical data-storage/security choice. No ADR is required or bound.
+- **ADR sign-off and persistence:** No Plan-bound ADR exists; no ADR sign-off or status recording applied.
+
+## Validation
+
+| State | Actual evidence and consequence |
+| --- | --- |
+| Performed | Coordinator read back all three corrected forms and compared them with the pre-edit views. The Validation Worker checked wording, placement, categories, fields, security routes, form structure, chooser configuration, and local policy targets. Script Runner verified root, branch, HEAD, index/status, approved-path inventory, local `PRIVACY.md` existence, and `git diff --check` for tracked content. No unintended paths or staged changes were found. |
+| Failed | No validation check failed. The initial status-only preflight paused on the expected untracked forms; their presence and pre-edit contents were reconciled against the prior approved Implementation report and the inspected files before the surgical edits. |
+| Unavailable | No YAML parser was available, so formal parsing was not performed; the Plan permits documented manual schema/structure checks when a parser is unavailable. The remote `blob/HEAD/PRIVACY.md` destination could not be verified while the target remains uncommitted. The local target exists and the URL points to the repository-root `PRIVACY.md`; no publication or push was attempted. |
+| Not run | No application build/runtime or documentation workflow test was run; none is evidenced as applicable. No external link probe was run for the uncommitted privacy target. |
+
+## Execution and review evidence
+
+- **Commands, if any:** Script Runner first ran read-only root, branch, HEAD and status checks. Root, branch `alexanderfewtrell-congenial-guide`, and HEAD `93b7402c4d2317fa58e276f6d829ddd12055ec30` matched the Plan. The initial status showed the three forms as untracked and no staged content; no edits were made by Runner. The prior physical Plan and Implementation report, plus the inspected pre-edit contents, established these as outputs of the approved implementation. After correction, Runner reran read-only root/branch/HEAD/status checks and `git diff --check`; all exited 0, no staged changes or paths outside the 13 approved documentation paths and lifecycle records were reported. The tracked diff check found no whitespace errors; untracked form content was verified through physical readbacks. No dependencies were installed.
+- **Planned-versus-actual checkpoint accounting:** Plan v2 S1 authorizes one local checkpoint of the 13 approved documentation paths after Work Item 1 validation. Its original boundary was unavailable when Runner observed the `refs` garbage warning; no staging or commit occurred. The Plan specifies no later S1 boundary and requires separate Git-metadata investigation and fresh authorization for any later checkpoint. This correction request did not authorize that investigation or another checkpoint. No checkpoint probe, staging, commit, repair, push, or Git metadata mutation was performed in this pass. The documentation changes and lifecycle records remain local and uncommitted.
+- **Independent review:** The original Review finding was corrected. A deliberate engineer-sent Review request with this physical report is required for fresh independent assessment; this report does not self-accept the work.
+
+## Identity, direct lineage and next action
+
+- **Receiving entry:** RPIR Implement coordinator; deliberate engineer invocation of `/ukho-copilot-toolkit:rpir-remediate-review` with the physical Review report attached. The actual Review snapshot and its direct lineage were inspected before source effects.
+- **This report:** Implementation report for the public repository documentation correction, pass 2; `docs/copilot/002-public-repository-documentation/002-implementation-report.md`.
+- **Plan and predecessors:** Approved Plan v2 `001-implementation-plan.md`, with direct Research lineage `001-research-brief.md`; correction context is Review report 001 `001-review-report.md`, which reviews implementation report 001 `001-implementation-report.md`.
+- **Physical outcome and provenance:** Saved this next absent implementation-report number in the verified Research topic folder, without overwriting report 001, and read back the report content and direct same-folder links. The Plan and lifecycle records remain excluded from S1.
+- **Next action:** Manually request fresh RPIR Review with this inspected physical report for independent assessment.
