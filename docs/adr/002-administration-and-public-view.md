@@ -10,6 +10,8 @@
 - **Affected systems:** Planned organiser application and public web view.
 - **Source revision:** [Research brief, working version 2](../copilot/001-water-polo-tournament-manager/001-research-brief.md).
 
+**Status clarification (18 December 2026):** The Proposed and pending-agreement wording retained below is historical wording from the initial draft. The engineer's sign-off and its recording in the metadata above establish the current status as Accepted; that historical wording does not describe the current agreement state.
+
 ## Context and problem
 
 The planned water polo tournament manager needs to record matches and statistics and make tournament tables available to readers. A small organiser or administrative group enters information; the public is intended to view tables rather than edit them. No application or public service is implemented in this repository.

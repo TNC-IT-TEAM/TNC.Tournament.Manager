@@ -10,6 +10,8 @@
 - **Affected systems:** Planned organiser application; optional future tablet targets.
 - **Source revision:** [Research brief, working version 2](../copilot/001-water-polo-tournament-manager/001-research-brief.md), including the later Windows-primary clarification.
 
+**Status clarification (18 December 2026):** The Proposed and pending-agreement wording retained below is historical wording from the initial draft. The engineer's sign-off and its recording in the metadata above establish the current status as Accepted; that historical wording does not describe the current agreement state.
+
 ## Context and problem
 
 A water polo tournament organiser needs a desktop application for entering results and player statistics. The engineer prefers a Microsoft stack, prioritises cost, and expects Windows to be the primary platform. An iPad or Android tablet could also be useful but is not a requirement. The repository has no implemented application.
