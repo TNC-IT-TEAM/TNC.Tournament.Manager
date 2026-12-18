@@ -31,7 +31,8 @@
 
 | Fact | Source | Limitation |
 | --- | --- | --- |
-| .NET MAUI Blazor Hybrid hosts run components natively in an embedded Web View (no WebAssembly); other Microsoft hosts exist but are not selected | https://learn.microsoft.com/en-us/aspnet/core/blazor/hybrid/ | || MAUI 10 supported to 2027-05-11; MAUI 11 to 2028-05-09; own cadence, shorter than .NET 10 LTS (to 2028-11-14) | https://dotnet.microsoft.com/en-us/platform/support/policy/maui and the .NET support policy | A MAUI app must move to MAUI 11+ by about May 2027 |
+| .NET MAUI Blazor Hybrid hosts run components natively in an embedded Web View (no WebAssembly); other Microsoft hosts exist but are not selected | https://learn.microsoft.com/en-us/aspnet/core/blazor/hybrid/ | |
+| MAUI 10 supported to 2027-05-11; MAUI 11 to 2028-05-09; own cadence, shorter than .NET 10 LTS (to 2028-11-14) | https://dotnet.microsoft.com/en-us/platform/support/policy/maui and the .NET support policy | A MAUI app must move to MAUI 11+ by about May 2027 |
 | MAUI targets Windows, Android, iOS, Mac Catalyst; iOS builds need a Mac; Windows packaging is MSIX or unpackaged | https://learn.microsoft.com/en-us/dotnet/maui/supported-platforms?view=net-maui-10.0 and https://learn.microsoft.com/en-us/dotnet/maui/windows/deployment/overview | WebView2 requirement not fetched |
 | Razor Class Libraries can share components between a Blazor WASM web client and a Hybrid app | https://learn.microsoft.com/en-us/aspnet/core/blazor/hybrid/class-libraries?view=aspnetcore-10.0 | Styling can differ across web views |
 | Static Web Apps deploys a standalone Blazor WASM app (GitHub, Blazor preset) | https://learn.microsoft.com/en-us/azure/static-web-apps/deploy-blazor | |
