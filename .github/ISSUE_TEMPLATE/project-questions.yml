@@ -1,0 +1,21 @@
+name: Project questions and feedback
+description: Ask a question about the project or share feedback.
+title: "[Project question/feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Alexander Fewtrell triages project issues. Issues and comments are public. Do not include personal information unless you intend it to be public; see [PRIVACY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/PRIVACY.md). Do not include security vulnerability details here; see [SECURITY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/SECURITY.md) for the reporting route."
+  - type: textarea
+    id: question-or-feedback
+    attributes:
+      label: Question or feedback
+      description: What would you like to ask or share?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Add any context that will help us understand your question or feedback.
+    validations:
+      required: false

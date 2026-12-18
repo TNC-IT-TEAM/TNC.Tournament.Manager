@@ -1,0 +1,21 @@
+name: Documentation correction
+description: Point out an issue in repository documentation.
+title: "[Documentation]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Alexander Fewtrell triages project issues. Issues and comments are public. Do not include personal information unless you intend it to be public; see [PRIVACY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/PRIVACY.md). Do not include security vulnerability details here; see [SECURITY.md](https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/SECURITY.md) for the reporting route."
+  - type: input
+    id: location
+    attributes:
+      label: Documentation location
+      description: Identify the file, section, or link that needs correction.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: Explain what appears incorrect or unclear.
+    validations:
+      required: true

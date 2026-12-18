@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "TNC.Tournament.Manager"
+authors:
+  - given-names: Alexander
+    family-names: Fewtrell
+repository-code: "https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager"
+license: MIT

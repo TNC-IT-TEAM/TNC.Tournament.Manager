@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/TNC-IT-TEAM/TNC.Tournament.Manager/blob/HEAD/SECURITY.md
+    about: Do not post vulnerability details in public issues. Read SECURITY.md for the email reporting route.
