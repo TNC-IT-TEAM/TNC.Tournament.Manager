@@ -1,8 +1,8 @@
 # Water Polo Tournament Manager — Requirements Specification
 
 **Document status:** Draft operational requirements
-**Version:** 1.0  
-**Date:** 18 December 2026
+**Version:** 1.1  
+**Date:** 21 December 2026
 
 > This specification describes planned tournament operations. Implementation
 > choices, delivery mechanisms and privacy controls remain subject to later
