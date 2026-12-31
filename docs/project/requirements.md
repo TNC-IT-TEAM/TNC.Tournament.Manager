@@ -142,6 +142,8 @@ universal rules.
 | FR-036 | A match shall retain the match team used for that match even if the tournament squad later changes. | Engineer clarification. | P0 | Change a later squad and compare the retained earlier match team and result. |
 | FR-037 | Copying a tournament squad shall create an independent destination squad and shall not copy or receive later source-squad changes. | Engineer clarification. | P0 | Copy a squad, change the source and destination separately, and verify they remain independent. |
 | FR-038 | A tournament squad shall have no product-imposed size limit. | Engineer clarification. | P0 | Attempt to add or copy squads of varied sizes and verify no size limit is imposed; unresolved competition limits remain explicit. |
+| FR-039 | The accepted organiser client is a standalone Blazor WebAssembly Progressive Web App for link-first browser/PWA use, with Windows primary and macOS and Android optional. This is a planned replacement for MAUI and does not claim that any browser or PWA capability has been implemented or verified. | Engineer PWA selection and platform clarification. | P0 | Documentation review and a future published-build browser/platform matrix; no platform claim is accepted without execution evidence. |
+| FR-040 | For emergency offline result work, the organiser shall open the application, log in and load the relevant tournament while online before connectivity is lost. The identity, offline-authorisation, local-storage and reconciliation mechanisms remain unresolved. | Engineer clarification on offline preconditions. | P0 | Reproduce a prepared emergency-offline workflow once the browser/PWA environment and mechanisms exist; missing prerequisites remain blocked/not run. |
 
 ## 7. Competition and configurable rules
 
@@ -187,13 +189,14 @@ tournament rule profile rather than inferred from another event.
 | SEC-012 | Retained copies of tournament information shall not restore expired private player fields. | Research retention requirement. | P1 | Review retained information after expiry and verify player fields remain unavailable. |
 | SEC-013 | The tournament information shall minimise private player data, apply approved audit controls and preserve team-level results. | Research privacy recommendation. | P0 | Privacy review against the resolved data inventory and decision register. |
 | SEC-014 | Public or team-configured data display shall be approved before publication rather than silently broadening the player-data boundary. | Research unresolved configurability. | P1 | Test disabled, enabled and restricted public-player configurations once approved. |
+| SEC-015 | Organiser actions shall be attributed to the authenticated application login account used to authorise the action, not assumed to be the local operating-system account. The identity provider, account lifecycle and offline authorisation remain unresolved. | Engineer application-account-attribution clarification; reconcile with the historical device-account text in ADR 003. | P0 | Inspect authenticated organiser audit records and server authorization; provider and offline prerequisites remain blocked until selected. |
 
 ## 9. Interrupted operations, continuity, recovery and reporting requirements
 
 | ID | Requirement | Source/rationale | Priority | Verification |
 | --- | --- | --- | --- | --- |
 | NFR-001 | Organisers shall be able to record result work when normal reporting is unavailable and shall reconcile that work once reporting becomes available. | Research offline workflow. | P0 | Work through a reporting interruption and inspect the reconciled result. |
-| NFR-002 | Only one organiser shall be allowed to edit a given tournament at a time. | Research editing concurrency rule. | P0 | Attempt concurrent edits and verify mutual exclusion. |
+| NFR-002 | Organisers shall be able to update different matches concurrently in the same tournament. When two organisers submit conflicting changes to the same match version, the first successfully saved change shall be accepted and a conflicting later save shall warn before it can overwrite the prior change; the later organiser's work shall be retained for review. The exact match-version, provider transaction and conflict-review mechanisms remain unresolved. | Engineer concurrency clarification replacing tournament-wide mutual exclusion. | P0 | Exercise different-match concurrent saves and same-match stale submissions; verify at-most-one accepted first save and an explicit warning before overwrite. |
 | NFR-003 | Published tournament information shall indicate when its latest confirmed update occurred during an organiser reporting interruption. | Research offline publication requirement. | P1 | Review published information during an interrupted reporting scenario. |
 | NFR-004 | The approved reconciliation process shall resolve team submissions received during an organiser reporting interruption. | Research unresolved reconciliation case. | P1 | Exercise an approved reconciliation scenario; unresolved process remains explicit. |
 | NFR-005 | Confirmed match work shall be protected by an approved continuity process. | Research recovery expectation. | P0 | Confirm matches and inspect the approved continuity evidence. |
@@ -225,12 +228,13 @@ Research limitations include:
 
 | Area | Representative requirements | Verification method | Current status |
 | --- | --- | --- | --- |
-| Tournament workflow | FR-001 to FR-038 | Requirement-by-requirement workflow review and future operational tests | Requirements defined; implementation not tested |
+| Tournament workflow | FR-001 to FR-040 | Requirement-by-requirement workflow review and future operational tests | Requirements defined; implementation not tested |
 | Competition rules | CR-001 to CR-013 | Rule-profile inspection and future scenario tests | Selected direction defined; actual rules unresolved |
-| Privacy and access | SEC-001 to SEC-014 | Permission, audit and data-flow review | Boundary selected; controls and compliance unresolved |
+| Privacy and access | SEC-001 to SEC-015 | Permission, audit and data-flow review | Boundary selected; controls and compliance unresolved |
 | Interrupted operations and recovery | NFR-001 to NFR-008 | Future interruption/restoration tests | Selected expectations defined; targets/mechanism unresolved |
 | Public and export reports | NFR-009 to NFR-013 | View/export inspection and future accessibility testing | Direction defined; target and environment unresolved |
 | Source reconciliation | Sources and decision register below | Traceability review | Complete for this draft; external rules require later evidence |
+| PWA organiser client and browser/platform scope | FR-039 to FR-040; SEC-015 | Platform, preparation and attribution review | PWA is accepted replacement, but implementation and runtime evidence are not established |
 
 ## 12. Unresolved decisions register
 
@@ -256,3 +260,8 @@ Research limitations include:
 | UD-018 | Relationship between tournament-squad membership and tournament registration | FR-006, FR-009, FR-035 | Confirm whether registration and squad membership are separate or linked. |
 | UD-019 | Fields copied when one tournament squad is copied to another | FR-037 | Define the approved starting fields and verify fields not included remain explicit. |
 | UD-020 | Match-selection eligibility within a tournament squad | FR-035, FR-038 | Confirm competition and tournament rules governing eligible match-team selection. |
+| UD-021 | Identity provider, application-account lifecycle and offline authorisation | SEC-002, SEC-015, NFR-001, NFR-005 | Engineer selected application-login attribution and online access, but provider, provisioning, revocation and offline authorisation are unresolved. | Identify and approve the provider/account model and server-enforced offline rules; reconcile historical ADR 003 device-account attribution. |
+| UD-022 | Offline reconciliation and stale-change handling | NFR-001, NFR-002, NFR-003, NFR-004, NFR-005 | Online first-save/warn behavior is selected; offline reconciliation, conflict and team-submission policies are unresolved. | Approve the reconciliation contract and scenarios, including retained work and stale submission review. |
+| UD-023 | Local browser/PWA storage and durability | FR-040, NFR-001, NFR-005, NFR-006, SEC-007 | Browser/PWA asset and data storage is not yet selected or verified; storage eviction and clearing are limitations. | Select the local storage mechanism and protection/retention behavior; verify preparation, clearing, interruption and lost-device routes. |
+| UD-024 | Match version, provider and transaction semantics | NFR-002 | Optimistic concurrency and server transactions are candidates, not selections. | Verify the database provider's version/token semantics and approve match and shared-invariant transaction boundaries and conflict interface. |
+| UD-025 | Continuity targets and recovery boundaries | NFR-005, NFR-006, NFR-007, NFR-008 | No recovery time or acceptable loss target was specified. | Agree measurable continuity targets and operational responsibility; do not infer RTO/RPO values. |

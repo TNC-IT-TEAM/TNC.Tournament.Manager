@@ -5,11 +5,13 @@
 **Primary audience:** Developers and future test maintainers
 
 **Source version:** Requirements specification and technical specification at
-their inspected project versions; [Research brief](../copilot/006-water-polo-tournament-test-strategy/001-research-brief.md);
-[Implementation plan](../copilot/006-water-polo-tournament-test-strategy/001-implementation-plan.md).
+their inspected project versions; [PWA assessment Research brief](../copilot/007-blazor-pwa-assessment/001-research-brief.md);
+[PWA assessment Implementation plan](../copilot/007-blazor-pwa-assessment/001-implementation-plan.md).
 Architecture boundaries are taken from accepted [ADR 001](../adr/001-desktop-application-approach.md),
 [ADR 002](../adr/002-administration-and-public-view.md), and
-[ADR 003](../adr/003-player-data-and-public-statistics.md).
+[ADR 003](../adr/003-player-data-and-public-statistics.md), together with
+Proposed [ADR 004](../adr/004-blazor-webassembly-pwa.md) and
+Proposed [ADR 005](../adr/005-organiser-application-account-attribution.md).
 
 ## 1. Purpose
 
@@ -25,7 +27,7 @@ passing results.
 
 ### In scope
 
-- Requirement-family traceability for FR-001–038, CR-001–013, SEC-001–014,
+- Requirement-family traceability for FR-001–040, CR-001–013, SEC-001–015,
   and NFR-001–013.
 - Tournament, competition, access/privacy, interruption/recovery, reporting,
   accessibility, and operational quality verification planning.
@@ -73,9 +75,13 @@ requirements source. The [Technical Specification](technical-specification.md)
 defines the verified boundary and unresolved decisions; proposed architecture
 and open decisions are not accepted implementations.
 
-- **Accepted ADR 001:** .NET MAUI Blazor Hybrid is the intended organiser
-  application direction, with Windows primary and tablet targets possible.
-  Runtime, packaging, tablet delivery, and native UI tooling remain future.
+- **Historical Accepted ADR 001:** .NET MAUI Blazor Hybrid was the previous
+  organiser application direction. It remains unchanged historical evidence,
+  not the current organiser host.
+- **Accepted PWA replacement — ADR 004:** A standalone Blazor WebAssembly PWA
+  is the accepted organiser-client replacement, with Windows primary and macOS/
+  Android optional. This status is an architectural selection, not runtime
+  validation of installation or browser behavior.
 - **Accepted ADR 002:** Organisers have an administration-facing application
   and public readers have a separate read-only view. Hosting and publication
   mechanisms are not established.
@@ -84,6 +90,10 @@ and open decisions are not accepted implementations.
   results are public within the selected limited configurability boundary.
   Retention, exact public fields, privacy obligations, and account controls
   remain unresolved.
+- **Accepted attribution — ADR 005:** Organiser actions are attributed to the
+  authenticated application login account. This changes the historical device-
+  account attribution in ADR 003 and does not settle the identity provider,
+  account lifecycle or offline authorization.
 
 These boundaries prohibit tests from assuming a local SQLite, cloud API,
 Azure service, public hosting mechanism, or privacy/retention implementation
@@ -153,6 +163,8 @@ the dependency or synthetic data set exists.
 | FR-036 match team retained after later squad change | P0 / history | Integration; historical preservation | Suitable | Synthetic match and later squad change | Earlier match team remains unchanged | Planned |
 | FR-037 copied squad is independent | P0 / data | Unit + integration; transformation | Suitable | Synthetic source and destination squads | Independent copies; later changes do not propagate | Blocked for copy fields |
 | FR-038 no product-imposed squad size limit | P0 / capacity | Unit + integration; boundary | Suitable | Synthetic varied squad sizes; no fixed numeric target | No product limit is imposed | Planned; competition limits remain external |
+| FR-039 accepted PWA organiser replacement | P0 / platform | Documentation + published browser/PWA; specialist review | Partly browser/PWA; no runtime claim until executed | Real published build and approved Windows-primary/optional platform matrix | PWA host replacement and browser constraints documented and, when executed, installed/used evidence | Not run; PWA environment not established |
+| FR-040 prepared emergency-offline preconditions | P0 / offline | Browser/PWA + integration; interruption | Suitable after PWA/API/offline mechanisms exist | Previously opened, logged-in and loaded tournament; synthetic connectivity loss | Prepared offline workflow and retained work after reconnection | Blocked; identity/storage/reconciliation open |
 | CR-001–013 competition profile authority and configurable rules | P0/P1 / competition | Specialist rule review + unit/integration scenarios | Manual approval required; tests become suitable after profile is approved | Authoritative competition source and tournament profile | Profile evidence and rule-specific scenario outcomes | Blocked where authority/edition is unresolved |
 | CR-001 profile authority and edition | P0 / authority | Specialist; documentation review | Manual | Named authority and edition | Profile contains readable approved source | Blocked |
 | CR-002 configurable points/ranking/advancement | P0 / standings | Unit + integration; standings | Suitable after profile exists | Synthetic different competition profiles | Standing and advancement differences | Blocked |
@@ -181,8 +193,9 @@ the dependency or synthetic data set exists.
 | SEC-012 retained copies do not restore expired fields | P1 / retention | Integration + specialist; data recovery | Suitable in a designated test environment | Synthetic backup/retained copy | Expired fields remain unavailable | Blocked |
 | SEC-013 minimise private data and preserve team results/audit | P0 / privacy | Specialist + integration; privacy/audit | Manual assessment plus automated controls later | Approved data inventory and synthetic records | Data inventory and audit evidence | Blocked |
 | SEC-014 public/team display requires approval | P1 / privacy | Specialist + browser/system; configuration | Manual approval; UI/API tests later | Approved public configurability | Disabled/restricted/enabled behaviour matches approved state | Blocked |
+| SEC-015 organiser application-login attribution | P0 / audit/access | Integration + specialist; authentication/attribution | Suitable after identity provider exists | Authenticated application accounts and synthetic organiser actions | Audit names application login account; server denies unauthorised actions | Blocked by identity/provider lifecycle |
 | NFR-001 offline result recording and reconciliation | P0 / continuity | Integration; interruption/recovery | Suitable after reconciliation mechanism exists | Synthetic reporting interruption and queued work | Recording and reconciliation evidence | Blocked |
-| NFR-002 one organiser edit at a time | P0 / concurrency | Integration; mutual exclusion | Suitable | Synthetic concurrent organiser edits | Only designated editor proceeds; other edit denied or queued | Blocked by editor model |
+| NFR-002 concurrent different-match work and same-match conflict warning | P0 / concurrency | Integration + browser/system; concurrent save | Suitable after API/version mechanism exists | Synthetic matches with two organisers and same/different match versions | Different-match saves both succeed; same-match first successful save wins and later conflicting save warns before explicit overwrite | Blocked by provider/version/transaction and conflict-review decisions |
 | NFR-003 latest confirmed update during interruption | P1 / publication | Browser/system + integration | Suitable when publication mechanism exists | Synthetic interrupted reporting state | Latest confirmed update is visible and bounded | Blocked |
 | NFR-004 reconcile interrupted team submissions | P1 / reconciliation | Integration; conflict/reconciliation | Suitable after approved process exists | Synthetic submissions received during interruption | Approved reconciliation outcome | Blocked |
 | NFR-005 confirmed match work protected by continuity process | P0 / recovery | Integration + specialist; continuity | Suitable only with approved process | Synthetic confirmation and continuity event | Approved continuity evidence | Blocked |
@@ -229,15 +242,24 @@ than creating a tool boundary that is not executable.
 project for a separately browser-hosted public or other web UI. The browser
 target, endpoint, and test project are currently unspecified.
 
-Playwright evidence does not cover the native MAUI shell. Browser UI tests
-shall be reported separately from native UI tests and from domain/integration
-tests.
+Playwright or another browser test tool is for browser/PWA evidence only.
+It does not prove PWA installation, service-worker caching, offline storage,
+browser prompts, OS integration or update behavior. Browser UI evidence shall
+be reported separately from published-PWA evidence, native UI evidence and
+domain/API/integration tests.
 
-### 6.4 Native MAUI Windows UI — recommendation only
+PWA/browser scenarios shall cover published-build installation where supported,
+initial online login and tournament preparation, emergency offline preparation
+and editing, reconnection, retained local work, storage clearing/failure,
+stale submissions, PWA update behavior, and the selected Windows-primary,
+optional macOS/Android browser matrix. Missing browser, host or implementation
+prerequisites remain Blocked or Not run.
 
-**Recommendation, not selected:** Evaluate Appium with the WinCore Windows
-driver and Appium .NET C# client under xUnit for a real Windows MAUI
-Blazor Hybrid build.
+### 6.4 Historical/native MAUI Windows UI — conditional only
+
+**Recommendation, not selected:** MAUI Appium/WinCore coverage is retained only
+as a conditional historical/native option. It does not verify or become PWA
+coverage and is not selected as the organiser host.
 
 Adoption requires evidence of:
 
@@ -279,10 +301,15 @@ verification.
 
 ### Interruption, concurrency and recovery
 
-Cover reporting interruption, reconciliation, queued team submissions,
-single-organiser mutual exclusion, stale/conflict handling, working-location
-loss, continuity evidence, recovery responsibility, and printable reports.
-No recovery loss boundary or availability target may be invented.
+Cover published-build install/preparation, initial login/load, online operation,
+prepared emergency-offline operation, reconnection, queued and retained work,
+concurrent saves to different matches, first successful same-match save,
+warning before conflicting overwrite, stale offline submissions, standings and
+finals after different-match updates, interrupted retries, unknown commit
+outcomes, storage clearing/failure, PWA updates, application-account attribution,
+lost-device recovery, working-location loss and printable reports. Browser/PWA
+evidence remains separate from domain/API and native UI evidence. No recovery,
+loss or availability target may be invented.
 
 ### Reporting and accessibility
 
@@ -412,12 +439,16 @@ not supply any.
 | Organiser and team representative authority | FR-002, FR-005, FR-028, FR-035; SEC-001–004 | Governance/security owner approves roles, invitations, revocation, shared-team handling, and tenant scope. |
 | Public player fields and publication | SEC-003, SEC-005–006, SEC-014; NFR-003 | Privacy/operations owner approves public fields and publication mechanism/timing. |
 | Retention, deletion, backup and audit | SEC-009–013; FR-032 | Privacy/operations owner approves period, deletion verification, retained-copy behavior and audit minimisation. |
-| Offline reconciliation and stale/conflict handling | NFR-001–004; FR-011, FR-033 | Organiser/governance owner approves reconciliation scenarios and conflict behavior. |
+| Identity, account lifecycle and offline authorization | SEC-015; FR-040; NFR-001, NFR-005 | Identity/security owner approves the provider, application-account lifecycle, revocation and offline authorization. |
+| PWA/browser/platform environment | FR-039; NFR-001–002 | Product/platform owner establishes HTTPS, browser/OS matrix, install/update behavior and a real published build. |
+| Local browser storage and prepared offline data | FR-040; NFR-001, NFR-005–008 | Architecture/privacy owner selects the storage mechanism and durability, clearing, eviction and lost-device behavior. |
+| Offline reconciliation and stale/conflict handling | NFR-001–004; FR-011, FR-033 | Organiser/governance owner approves reconciliation scenarios and conflict behavior, including retained work and stale submissions. |
+| Match/provider/version/transaction semantics | NFR-002 | Architecture/database owner verifies match versioning, provider semantics and shared-invariant transaction boundaries. |
 | Recovery responsibility and data-loss tolerances | NFR-005–008 | Organiser/operations owner approves continuity and recovery arrangements and measurable targets. |
 | Capacity, performance, availability and accessibility | NFR-011–012 | Stakeholder/operations/product owners approve targets and standards before acceptance testing. |
 | Public and application environments | SEC-005, NFR-013; FR-027 | Implementers establish the separate public UI, browser endpoint, and hosting evidence. |
 | Aspire AppHost/resources | FR/CR/SEC/NFR integration scenarios | Architecture owners establish the AppHost/resource model before Aspire testing is used. |
-| Native MAUI build and WinCore host | FR-014, FR-027–028, and native UI scenarios | Validate a real build, UIA visibility, WebView2 contexts, package/launch behavior, and interactive host; obtain an explicit selection decision before adoption. |
+| Historical/native MAUI build and WinCore host | FR-014, FR-027–028, and conditional native UI scenarios | Validate a real build only as a separate historical/native option; PWA coverage requires published browser/PWA prerequisites instead. |
 | Test SDK/runner/package versions and command | All automated suites | Implementation establishes compatible project versions and a supported developer command. |
 | CI provider and host | Automated and native UI suites | Delivery/operations owner approves a provider-neutral workflow and any required interactive Windows host. |
 
@@ -452,7 +483,9 @@ Unresolved items include:
 - .NET SDK, test runner and package versions;
 - the Aspire AppHost/resource topology;
 - the separate browser-hosted UI endpoint;
-- MAUI packaging/launch, UI Automation, and WebView2 behavior;
+- PWA published-build installation, browser/PWA offline storage, PWA updates,
+  OS/browser integration and the Windows-primary/optional platform matrix;
+- historical MAUI packaging/launch, UI Automation, and WebView2 behavior;
 - Appium/WinCore compatibility and Windows host feasibility;
 - the CI provider and host;
 - competition, privacy, retention, reconciliation, recovery, quality and

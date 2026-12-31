@@ -1,8 +1,11 @@
 # TNC.Tournament.Manager
 
 A planned application to manage water polo tournaments. Organisers or admins
-will enter match results and statistics in a desktop app, with a public
-read-only web view of results and statistics in tables.
+are planned to enter match results and statistics in a standalone Blazor
+WebAssembly Progressive Web App, with a public read-only web view of results
+and statistics in tables. This PWA replaces the earlier MAUI organiser-client
+direction as the accepted replacement; implementation and browser/PWA runtime
+support are not claimed here.
 
 The planned application will cover:
 
@@ -13,8 +16,13 @@ The planned application will cover:
 - Group stages followed by placement finals on specific dates, with tie-breaks
   and group-position-to-final mappings configurable per tournament.
 
-The selected desktop approach is .NET MAUI Blazor Hybrid, with Windows as the
-primary target. iPad or Android tablet use is a possibility, not a requirement.
+The accepted organiser-client direction is an installable, browser-accessible
+PWA, with Windows as the primary target. macOS and Android use are optional.
+Browser, operating-system and managed-device support remains to be verified.
+Offline operation is limited to a future prepared emergency workflow; identity,
+local storage, reconciliation and recovery mechanisms remain unresolved. No
+application, PWA installation or offline capability is currently implemented
+or verified.
 
 ## About this repository
 
