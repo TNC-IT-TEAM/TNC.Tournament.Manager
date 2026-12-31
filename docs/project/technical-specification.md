@@ -48,15 +48,17 @@ The document covers context, trust and data boundaries, interfaces, data lifecyc
 
 ## 2. Accepted constraints and decision status
 
-**[ACCEPTED]** The organiser client is intended to be .NET MAUI Blazor Hybrid, with Windows primary and tablet targets possible. Runtime, packaging and tablet delivery are still open. See ADR 001.
+**[ACCEPTED]** The standalone Blazor WebAssembly Progressive Web App is the replacement organiser client for MAUI Blazor Hybrid. Windows is primary; macOS and Android are optional. Installation and browser integration vary and are not established as verified runtime behavior. See [ADR 004](../adr/004-blazor-webassembly-pwa.md); historical [ADR 001](../adr/001-desktop-application-approach.md) remains accepted history.
 
 **[ACCEPTED]** Organisers use an administration-facing application and the public uses a separate, read-only view. This boundary is not an implemented hosting or publication mechanism. See ADR 002.
 
 **[ACCEPTED]** Player names and statistics are private to organisers and authorised representatives of the player's own team, subject to limited public configurability. Team-level results are public. Team representatives use a shared team account without individual attribution. See ADR 003.
 
-**[PROPOSED]** A hybrid local SQLite client, cloud API/data store and separately controlled, sanitized public projection is the baseline architecture candidate.
+**[ACCEPTED]** Organiser actions are attributed to the authenticated application login account used through the browser client, not assumed to be a local operating-system account. The provider, account lifecycle and offline authorisation remain open. See [ADR 005](../adr/005-organiser-application-account-attribution.md) and historical [ADR 003](../adr/003-player-data-and-public-statistics.md).
 
-**[OPEN]** Detailed reconciliation, stale/conflict handling, device loss, tenant meaning, identity, public publication, privacy and retention controls, Azure configuration and measurable quality targets remain undecided.
+**[PROPOSED]** A published Blazor WebAssembly PWA served over HTTPS, an authenticated API, a shared data store and a separately controlled, sanitized public projection are the baseline architecture candidates. Browser asset caching, local storage and a durable queue are candidates only and do not establish an offline mechanism.
+
+**[OPEN]** Hosting, browser/OS support, identity, offline authorisation, local storage, reconciliation, provider/version/transaction semantics, stale-conflict handling, shared tournament invariants, device loss, public publication, privacy and retention controls, and measurable continuity targets remain undecided.
 
 ## 3. System context
 
@@ -86,11 +88,11 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph OrganiserDevice[Organiser device - MAUI candidate]
-        UI[Blazor Hybrid UI]
-        APPSVC[Application and domain services]
-        LOCAL[(SQLite - proposed local store)]
-        QUEUE[Durable local change queue - proposed]
+    subgraph OrganiserDevice[Organiser browser/PWA - selected host]
+        UI[Standalone Blazor WebAssembly UI]
+        APPSVC[Application and domain services - proposed]
+        LOCAL[(Browser local storage - proposed/mechanism open)]
+        QUEUE[Durable pending-change queue - proposed/mechanism open]
         UI --> APPSVC
         APPSVC --> LOCAL
         APPSVC --> QUEUE
@@ -110,14 +112,14 @@ flowchart TB
     PUB -->|Read-only reports| PUBLIC[Public web candidate]
 ```
 
-**Fallback:** The proposed organiser device contains a UI, application services, a local SQLite candidate and a durable change queue. A proposed cloud boundary contains an API, identity/authorization candidate, shared data store and publication gate. The public view receives only approved public projection data.
+**Fallback:** The selected organiser host is a standalone browser/PWA client. Browser local storage and a pending-change queue are proposed candidates only; the proposed cloud boundary contains an API, identity/authorization candidate, shared data store and publication gate. The public view receives only approved public projection data.
 
 ### Component responsibilities
 
 | Component | Status | Responsibility | Open or excluded detail |
 | --- | --- | --- | --- |
-| MAUI Blazor Hybrid client | Accepted topology | Organiser administration and offline local work | Runtime, packaging and tablet support |
-| Local SQLite | Proposed | Durable local state and organiser change queue | Schema, migration and encrypted-storage decision |
+| Standalone Blazor WebAssembly PWA | Accepted host replacement | Organiser administration through HTTPS/browser/PWA distribution | Browser/OS support, install/update, published-build and managed-device behavior |
+| Browser local storage | Proposed candidate | Prepared tournament data and pending-change candidates | IndexedDB/local database choice, durability, encryption and eviction recovery |
 | Cloud API | Proposed | Authorised collaboration and reconciliation | Language, hosting, API contract and deployment |
 | Shared data store | Proposed | Authoritative operational data candidate | Relational/document choice, tenant isolation and backup policy |
 | Identity | Open | Authenticate organisers and team representatives | Provider, team invitation and shared-account controls |
@@ -214,11 +216,13 @@ sequenceDiagram
 
 **Fallback:** Offline changes are stored locally and retried after reconnection. A proposed reconciliation mechanism compares versions and applies non-conflicting changes; unresolved conflicts remain held for approved organiser policy rather than silently overwriting work.
 
-**[ACCEPTED]** One designated organiser/device may record offline operational changes, reconciled after reconnection and before cloud/public updates. This does not establish a second tournament-governance approval.
+**[ACCEPTED]** Emergency offline work is allowed only after the organiser has opened the PWA, logged in and loaded the relevant tournament while online. This preparation precondition does not prove browser/PWA or offline authorisation support.
 
-**[ACCEPTED P0]** Requirement `NFR-002` requires only one organiser to edit a given tournament at a time. The reconciliation design shall enforce mutual exclusion during overlapping or concurrent organiser edits; stale-edit resolution alone is not sufficient. Verification shall attempt concurrent edits and confirm that the second authorised organiser is excluded until the active edit ends.
+**[ACCEPTED P0]** `NFR-002` permits concurrent work on different matches. For the same match, the first successfully saved change is accepted and a later conflicting save warns before an overwrite; the conflicting work remains available for review. The backend version check, database provider semantics, conflict interface and shared-tournament transaction boundaries remain proposed/open.
 
-**[OPEN]** Stale, overlapping, duplicate, device-loss and team-submission conflict policies require future decisions and tests.
+**[PROPOSED]** Prepared tournament data and pending changes may be stored locally, submitted with original match versions after reconnection, and reviewed as stale or conflicting rather than silently applied. Operation identifiers and idempotency may prevent duplicate effects after an uncertain network response, but the local database, synchronisation, duplicate and team-submission reconciliation mechanisms are open.
+
+**[OPEN]** Offline authorisation, browser storage durability/eviction, stale, overlapping, duplicate, device-loss and team-submission policies require future decisions and tests. No numerical recovery or loss target is selected.
 
 ### Team-submission approval sequence
 
@@ -336,7 +340,7 @@ No threshold or external conformance claim is made.
 | CR-001 to CR-013 | 7 | Configurable competition/profile rules | Rule-profile and standings tests |
 | SEC-001 to SEC-006 | 8 | Organiser/team/public authorization and public field boundary | Permission and public-data tests |
 | SEC-007 to SEC-014 | 8 | Protection, retention, audit and public configurability | Privacy, retention and audit review |
-| NFR-001 to NFR-004 | 6 | Offline work, P0 mutual exclusion and reconciliation | Concurrent-edit and interruption/conflict tests |
+| NFR-001 to NFR-004 | 6 | Online concurrency, emergency offline work and reconciliation | Concurrent-different-match, conflict, interruption and stale-submission tests |
 | NFR-005 to NFR-008 | 9 | Continuity, recovery and operating responsibility | Approved recovery tests |
 | NFR-009 to NFR-013 | 9 | Printable public reports, export exclusion and accessibility | Report/read-only/accessibility review |
 
@@ -358,8 +362,13 @@ No threshold or external conformance claim is made.
 | OD-12 | Capacity, performance, availability and recovery targets | NFR-011–012; UD-013–015 | No stakeholder thresholds exist | Stakeholder/operations owner | Acceptance tests and platform sizing |
 | OD-13 | Accessibility target | NFR-011; UD-015 | No external checklist selected | Product/governance owner | UI/report testing and conformance |
 | OD-14 | Tournament-squad and registration relationship | UD-018; FR-006, FR-009, FR-035 | Requirements allow separate or linked models | Governance/registration owner; approve the relationship and evidence route | Registration, squad membership and eligibility implementation |
-| OD-15 | Squad-copy fields | UD-019; FR-037 | No approved starting-field set exists | Tournament/governance owner; define copied fields and explicit exclusions | Squad-copy transformation and verification tests |
-| OD-16 | Match-team eligibility within a tournament squad | UD-020; FR-035, FR-038 | Competition and tournament eligibility rules are unresolved | Competition/governance owner; approve eligible-player rules | Match-team selection validation and eligibility tests |
+| OD-15 | PWA browser/hosting support matrix | FR-039; ADR 004 | PWA is accepted; no runtime validation exists | Product/platform owner; select browser/OS/HTTPS/managed-device support and publish evidence | Installation, update and browser constraints |
+| OD-16 | Local storage and offline preparation | FR-040; NFR-001, NFR-005–008; UD-023 | Emergency offline preconditions are selected; storage mechanism is open | Architecture/privacy/operations owner; approve mechanism and durability route | Prepared data, pending changes and recovery evidence |
+| OD-17 | Identity, account lifecycle and offline authorisation | SEC-015; UD-021 | Application-login attribution is selected; provider/lifecycle/open | Identity/security owner; approve provider, revocation and offline rules | Server authentication, audit and offline action policy |
+| OD-18 | Provider, version and transaction semantics | NFR-002; UD-024 | First-save/warn behavior is selected; mechanisms are proposed | Architecture/database owner; verify provider and shared-invariant boundaries | Concurrency checks, atomic transactions and conflict interface |
+| OD-19 | Reconciliation and continuity targets | NFR-001–008; UD-022, UD-025 | Reconciliation and loss/recovery targets are unknown | Organiser/governance/operations owner; approve scenarios and measurable targets | Reconnection, stale-work, retry and continuity implementation |
+| OD-20 | Squad-copy fields | UD-019; FR-037 | No approved starting-field set exists | Tournament/governance owner; define copied fields and explicit exclusions | Squad-copy transformation and verification tests |
+| OD-21 | Match-team eligibility within a tournament squad | UD-020; FR-035, FR-038 | Competition and tournament eligibility rules are unresolved | Competition/governance owner; approve eligible-player rules | Match-team selection validation and eligibility tests |
 
 ## 13. Verification and limitations
 
